@@ -42,3 +42,28 @@ body {
     color: var(--color-text);
 }
 
+/* =================================
+   3. WEBSITE HEADER
+================================= */
+
+.site-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 20px;
+}
+
+.wordmark {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-decoration: none;
+    color: var(--color-text);
+
+    transition: opacity 0.3s ease;
+}
+
+.wordmark:hover {
+    opacity: 0.65;
+}
