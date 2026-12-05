@@ -118,3 +118,71 @@ body {
 .scroll-indicator a:hover {
     opacity: 0.6;
 }
+
+/* =================================
+   5. BOOK-STYLE CATALOGUE
+================================= */
+
+.catalogue {
+    padding: 100px 40px;
+}
+
+.catalogue-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1100px;
+    min-height: 550px;
+    margin: 0 auto;
+    background-color: #F0EBDD;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.book-page {
+    min-width: 0;
+    padding: 40px;
+    background-color: #F0EBDD;
+}
+
+.book-page-left {
+    border-right: 1px solid #D8D0BF;
+}
+
+.book-page-right {
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* =================================
+   6. FLOWER NAVIGATION
+================================= */
+
+.flower-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    max-width: 1100px;
+    margin: 45px auto 0;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 10px 5px 15px;
+    scroll-behavior: smooth;
+}
+
+.flower-thumbnail {
+    width: 90px;
+    height: 110px;
+    border: 1px solid #D8D0BF;
+    background-color: #F0EBDD;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
