@@ -135,7 +135,7 @@ body {
 .book {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    max-width: 1100px;
+    max-width: 1400px;
     min-height: 550px;
     margin: 0 auto;
     background-color: #F0EBDD;
@@ -144,10 +144,16 @@ body {
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
 }
 
+
 .book-page {
     min-width: 0;
-    padding: 40px;
+    padding: 45px;
     background-color: #F0EBDD;
+}
+
+/* Hide additional book pages until navigation is implemented */
+.book > .book-page:nth-of-type(n+3) {
+    display: none;
 }
 
 .book-page-left {
@@ -268,5 +274,223 @@ body {
 
     .welcome-popup h2 {
         font-size: 20px;
+    }
+}
+
+
+/* =========================
+   Flower Book Entries
+========================= */
+
+.flower-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.flower-image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.flower-information {
+    text-align: left;
+}
+
+.flower-category {
+    color: var(--color-primary);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.flower-information h3 {
+    font-size: 26px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.scientific-name {
+    font-size: 14px;
+    color: #777777;
+    margin-bottom: 20px;
+}
+
+.flower-details p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+
+
+/* =========================
+   Flower Image Gallery
+========================= */
+
+.flower-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.flower-gallery .flower-image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.flower-extra-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.flower-extra-images img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =========================
+   Clickable Flower Gallery
+========================= */
+
+.flower-thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.photo-thumbnail {
+    width: 75px;
+    height: 75px;
+    padding: 0;
+    border: 2px solid transparent;
+    background: none;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.photo-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-thumbnail:hover {
+    transform: translateY(-3px);
+}
+
+.photo-thumbnail.active {
+    border-color: var(--color-primary);
+}
+
+.photo-thumbnail:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   Photo Credits
+========================= */
+
+.photo-credits {
+    padding: 90px 40px;
+    background-color: #F0EBDD;
+    color: #333333;
+}
+
+.photo-credits-header {
+    max-width: 650px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.photo-credits-header .section-label {
+    color: #526B52;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.photo-credits-header h2 {
+    color: #526B52;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.photo-credits-header p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.credits-group {
+    max-width: 850px;
+    margin: 0 auto 40px;
+}
+
+.credits-group h3 {
+    color: #526B52;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.credits-group details {
+    border-bottom: 1px solid #D8D0BF;
+    padding: 15px 5px;
+}
+
+.credits-group summary {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    color: #333333;
+}
+
+.credits-group summary:hover {
+    color: #526B52;
+}
+
+.credits-group ul {
+    padding-left: 25px;
+    margin-top: 15px;
+}
+
+.credits-group li {
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.credits-group a {
+    color: #526B52;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.credits-group a:hover {
+    color: #333333;
+}
+
+@media (max-width: 600px) {
+    .photo-credits {
+        padding: 65px 22px;
+    }
+
+    .photo-credits-header h2 {
+        font-size: 26px;
+    }
+
+    .credits-group h3 {
+        font-size: 18px;
     }
 }
