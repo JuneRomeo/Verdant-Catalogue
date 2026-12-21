@@ -186,3 +186,87 @@ body {
     cursor: pointer;
     flex: 0 0 auto;
 }
+
+
+/* =========================
+   Welcome Popup
+========================= */
+
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.welcome-popup {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px 30px;
+    background-color: #F8F8F3;
+    color: #333333;
+    border-radius: 6px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    animation: popupAppear 0.3s ease;
+}
+
+.welcome-popup h2 {
+    color: #526B52;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.welcome-popup p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.popup-thanks {
+    color: #526B52;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.popup-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: #526B52;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.popup-close:hover {
+    color: #333333;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-popup {
+        padding: 40px 22px 25px;
+    }
+
+    .welcome-popup h2 {
+        font-size: 20px;
+    }
+}
