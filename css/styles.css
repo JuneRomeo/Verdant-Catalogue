@@ -182,17 +182,56 @@ body {
 }
 
 .flower-thumbnail {
+    position: relative;
     width: 90px;
     height: 110px;
+    padding: 0;
     border: 1px solid #D8D0BF;
     background-color: #F0EBDD;
-    color: var(--color-text);
-    font-family: var(--font-body);
-    font-size: 14px;
     cursor: pointer;
-    flex: 0 0 auto;
+    flex: 0 0 90px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+.flower-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.flower-thumbnail:hover {
+    transform: scale(1.12);
+    position: relative;
+    z-index: 2;
 }
 
+.flower-thumbnail-name {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 8px 4px;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+    font-size: 11px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.flower-thumbnail:hover {
+    transform: scale(1.18);
+    z-index: 2;
+}
+
+.flower-thumbnail.active {
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(82, 107, 82, 0.15);
+}
+
+.flower-thumbnail:hover .flower-thumbnail-name {
+    opacity: 1;
+}
 
 /* =========================
    Welcome Popup
