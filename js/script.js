@@ -136,6 +136,20 @@ function updateNavigation(selectedIndex) {
             isSelected ? "true" : "false"
         );
     });
+
+    // Keep the selected flower in view without scrolling the page.
+    const selected = flowerNavigation[selectedIndex];
+
+    if (selected) {
+        const strip = selected.parentElement;
+        const item = selected.getBoundingClientRect();
+        const area = strip.getBoundingClientRect();
+
+        strip.scrollBy({
+            left: item.left + item.width / 2 - (area.left + area.width / 2),
+            behavior: reducedMotion.matches ? "auto" : "smooth"
+        });
+    }
 }
 
 
@@ -155,6 +169,13 @@ async function changeSpread(targetSpreadIndex, selectedThumbnailIndex) {
     function showTarget() {
         currentSpread.classList.remove("active");
         targetSpread.classList.add("active");
+
+        // On phones, start reading the new spread from its top.
+        const isPhone = window.matchMedia("(max-width: 600px)").matches;
+
+        if (isPhone && book.getBoundingClientRect().top < 0) {
+            book.scrollIntoView({ block: "start" });
+        }
     }
 
     if (reducedMotion.matches) {
@@ -228,6 +249,40 @@ flowerNavigation.forEach((thumbnail, index) => {
         changeSpread(targetSpreadIndex, index);
     });
 });
+
+
+// ========================================
+// Swipe Navigation
+// ========================================
+
+let swipeStart = null;
+
+book?.addEventListener("touchstart", (event) => {
+    // Ignore pinch gestures.
+    swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+
+book?.addEventListener("touchcancel", () => {
+    swipeStart = null;
+});
+
+book?.addEventListener("touchend", (event) => {
+    if (!swipeStart) return;
+
+    const end = event.changedTouches[0];
+    const x = end.clientX - swipeStart.clientX;
+    const y = end.clientY - swipeStart.clientY;
+    swipeStart = null;
+
+    // Only a clearly sideways swipe turns the page.
+    if (Math.abs(x) < 50 || Math.abs(x) < Math.abs(y) * 1.5) return;
+
+    const target = getCurrentSpreadIndex() + (x < 0 ? 1 : -1);
+
+    if (target >= 0 && target < bookSpreads.length) {
+        changeSpread(target, target * 2);
+    }
+}, { passive: true });
 
 
 // ========================================
