@@ -5,16 +5,43 @@
 const welcomePopup = document.getElementById("welcomePopup");
 const closePopup = document.getElementById("closePopup");
 
+// Animation length, or none for people who prefer reduced motion.
+function motion(milliseconds) {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 0
+        : milliseconds;
+}
+
+// Fade something out, then run the closing step.
+async function fadeOut(element, close) {
+    if (element.dataset.closing) return;
+    element.dataset.closing = "true";
+
+    const fade = element.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: motion(250), easing: "ease-in", fill: "forwards" }
+    );
+
+    await fade.finished;
+    close();
+    fade.cancel();
+    delete element.dataset.closing;
+}
+
 if (welcomePopup && closePopup) {
-    closePopup.addEventListener("click", () => {
-        welcomePopup.style.display = "none";
-    });
+    const hidePopup = () => {
+        if (welcomePopup.style.display === "none") return;
+
+        fadeOut(welcomePopup, () => {
+            welcomePopup.style.display = "none";
+        });
+    };
+
+    closePopup.addEventListener("click", hidePopup);
 
     // Allow the popup to close using the Escape key.
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-            welcomePopup.style.display = "none";
-        }
+        if (event.key === "Escape") hidePopup();
     });
 }
 
@@ -31,6 +58,9 @@ flowerGalleries.forEach((gallery) => {
 
     if (!mainImage || thumbnails.length === 0) return;
 
+    // The most recently clicked photo wins.
+    let requestedImage = "";
+
     thumbnails.forEach((thumbnail, index) => {
         // Set the initial selected thumbnail.
         const isActive = thumbnail.classList.contains("active");
@@ -40,14 +70,11 @@ flowerGalleries.forEach((gallery) => {
             isActive ? "true" : "false"
         );
 
-        thumbnail.addEventListener("click", () => {
+        thumbnail.addEventListener("click", async () => {
             const image = thumbnail.dataset.image;
             const alt = thumbnail.dataset.alt;
 
             if (!image) return;
-
-            mainImage.src = image;
-            mainImage.alt = alt || "";
 
             thumbnails.forEach((button) => {
                 button.classList.remove("active");
@@ -56,8 +83,96 @@ flowerGalleries.forEach((gallery) => {
 
             thumbnail.classList.add("active");
             thumbnail.setAttribute("aria-pressed", "true");
+
+            requestedImage = image;
+
+            // Load the photo before swapping, so there is no blank flash.
+            const preload = new Image();
+            preload.src = image;
+            await preload.decode().catch(() => {});
+
+            if (requestedImage !== image) return;
+
+            mainImage.src = image;
+            mainImage.alt = alt || "";
+
+            const reduce = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            if (!reduce) {
+                mainImage.animate(
+                    [{ opacity: 0.2 }, { opacity: 1 }],
+                    { duration: 400, easing: "ease-out" }
+                );
+            }
         });
     });
+});
+
+
+// ========================================
+// Enlarge Photo
+// ========================================
+
+const viewer = document.createElement("dialog");
+viewer.className = "photo-viewer";
+viewer.setAttribute("aria-label", "Enlarged photo");
+
+const viewerImage = document.createElement("img");
+
+const viewerClose = document.createElement("button");
+viewerClose.type = "button";
+viewerClose.className = "photo-viewer-close";
+viewerClose.textContent = "×";
+viewerClose.setAttribute("aria-label", "Close enlarged photo");
+
+viewer.append(viewerClose, viewerImage);
+document.body.appendChild(viewer);
+
+const closeViewer = () => fadeOut(viewer, () => viewer.close());
+
+viewerClose.addEventListener("click", closeViewer);
+
+// Fade out on the Esc key too.
+viewer.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeViewer();
+});
+
+// Clicking the dark area also closes it.
+viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) closeViewer();
+});
+
+document.querySelectorAll(".main-flower-image").forEach((image) => {
+    const frame = document.createElement("div");
+    frame.className = "photo-frame";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "photo-enlarge";
+    button.textContent = "⤢";
+    button.setAttribute("aria-label", "Enlarge photo");
+
+    button.addEventListener("click", () => {
+        viewerImage.src = image.src;
+        viewerImage.alt = image.alt;
+        viewer.showModal();
+
+        viewer.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: motion(300), easing: "ease-out" }
+        );
+
+        viewerImage.animate(
+            [{ transform: "scale(0.85)" }, { transform: "scale(1)" }],
+            { duration: motion(400), easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+        );
+    });
+
+    image.before(frame);
+    frame.append(image, button);
 });
 
 
